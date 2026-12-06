@@ -2,13 +2,13 @@
 
 Stata analyses of diagnostic delay, treatment initiation and surgery in Crohn’s disease (CD) and ulcerative colitis (UC). The main workflow uses the linked UK IBD BioResource analysis extract. Separate scripts cover selected survey analyses and an alternative diagnosis-era analysis.
 
-**Analysis code maintained by Hosein Shabaninejad.** This working version corresponds to the 4 December 2026 manuscript draft. The UC colectomy analysis remains under review. See the [analysis guide](docs/analysis-guide.md) for definitions, checks and limitations.
+**Analysis code maintained by Hosein Shabaninejad.** The [analysis guide](docs/analysis-guide.md) explains the methods, input variables and sensitivity analyses. The primary UC colectomy estimate depends on the availability of diagnosis dates. See the guide before interpreting Figure 5B.
 
 ## Data access
 
 The repository contains code only. Participant data are held separately. Researchers need authorisation from the relevant data custodians to obtain the IBD BioResource and IBD UK benchmarking inputs. Access to the code does not confer access to the data.
 
-Keep inputs and outputs in an approved research location outside this repository. Logs can contain file paths, small cell counts or individual records. Review any outputs before sharing them. The ignore file is a secondary precaution.
+Keep inputs and outputs in an approved research location outside this repository. Logs can contain file paths, small cell counts or individual records. Review any outputs before sharing them. 
 
 ## Run the BioResource analyses
 
@@ -25,14 +25,14 @@ Read `analysis.log` first. The run also produces a predictor CSV, separate Kapla
 
 ## Find an analysis
 
-|Manuscript item|Script|Output|
-|-|-|-|
-|Cohort definition and treatment dates|[01\_prepare](stata/core/01_prepare.do)|Cohort counts, date checks and treatment endpoints|
-|Selected Table 2 summaries and Figure 3|[02\_predictors](stata/core/02_predictors.do)|Missingness, descriptive tests, odds ratios and confidence intervals|
-|Figures 2, 4 and 5|[03\_survival](stata/core/03_survival.do)|Cox models and individual Kaplan–Meier panels|
-|CD surgical burden|[04\_surgery](stata/core/04_surgery.do)|Operation counts, procedure breakdowns and rank-sum tests|
-|Figure 7C and UC sensitivity checks|[05\_uc\_checks](stata/core/05_uc_checks.do)|Recorded colectomy costs, UK projections and alternative eligibility analysis|
-|Supplementary Tables 5–9|[Model scripts](stata/models/)|Diagnosis-year adjustment, proportional hazards checks and exploratory time-varying effects|
+| Manuscript item | Script | Output |
+|---|---|---|
+| Cohort definition and treatment dates | [01_prepare](stata/core/01_prepare.do) | Cohort counts, date checks and treatment endpoints |
+| Selected Table 2 summaries and Figure 3 | [02_predictors](stata/core/02_predictors.do) | Missingness, descriptive tests, odds ratios and confidence intervals |
+| Figures 2, 4 and 5 | [03_survival](stata/core/03_survival.do) | Cox models and individual Kaplan–Meier panels |
+| CD surgical burden | [04_surgery](stata/core/04_surgery.do) | Operation counts, procedure breakdowns and rank-sum tests |
+| Figure 7C and UC sensitivity checks | [05_uc_checks](stata/core/05_uc_checks.do) | Recorded colectomy costs, UK projections and alternative eligibility analysis |
+| Supplementary Tables 5–9 | [Model scripts](stata/models/) | Diagnosis-year adjustment, proportional hazards checks and exploratory time-varying effects |
 
 The [driver](stata/run.do) applies treatment corrections before fitting the models. It runs each time-varying analysis immediately after its corresponding diagnostic script because the latter creates the required sample indicators.
 
@@ -44,9 +44,8 @@ Selected upstream derivations are available for researchers with linked source f
 
 The starting point is an analysis-ready extract. Raw linkage, full benchmarking analyses, CD procedure-level costing and final graphic assembly are outside the supplied workflow. The exported plots show the underlying analyses and may differ in presentation from the published panels.
 
-The six unadjusted post-diagnosis hazard ratios and corresponding participant and event counts were independently checked against the draft using the November extract. The complete Stata workflow still requires an end-to-end run in the authorised environment. See the guide for comparison values.
+The six unadjusted post-diagnosis hazard ratios and corresponding participant and event counts were independently checked using the November 2025 extract. These numerical checks do not establish that the entire workflow runs end to end in Stata. See the guide for comparison values.
 
 ## Citation
 
-Please cite the associated manuscript and specify the repository version or commit used. Publication details will be added when available.
-
+Please cite the associated manuscript and specify the repository version or commit used. 
